@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel | Lion Centro Automotivo</title>
+<link rel="icon" href="../img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../loja/loja.css">
+<style>
+.painel{display:grid;grid-template-columns:210px minmax(0,1fr);flex:1}
+.lado{background:#0b0b0c;color:#fff;padding:1.2rem 1rem;display:flex;flex-direction:column;gap:.3rem}
+.lado .logo{margin-bottom:1.2rem}
+.lado a:not(.logo){padding:.6rem .8rem;border-radius:6px;text-decoration:none}
+.lado a:hover,.lado a.on{background:#26262a}
+.lado .link{color:#ddd;margin-top:auto;text-align:left}
+.corpo{padding:1.6rem;max-width:1060px;width:100%}
+.cab{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-bottom:1.1rem}
+.cab h1{font-size:2rem;margin-right:auto}
+.rola{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mut);font-size:.82rem}
+td .mini{width:46px;height:46px}
+td .mini img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.sel{display:inline-block;font-size:.8rem;font-weight:600;padding:.15rem .5rem;border-radius:4px;background:#e8e8ec;white-space:nowrap}
+.sel.ok{background:#dcf3e3;color:#11602d}.sel.al{background:#fde2e2;color:#8f0d12}
+.fotos{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
+.fotos figure{width:110px;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:.8rem;text-align:center}
+.fotos img{width:100%;height:100px;object-fit:cover}
+.check{display:flex;gap:.6rem;align-items:center}
+.entrar{max-width:380px;margin:12vh auto;width:92%}
+.entrar form{display:grid;gap:.9rem}
+.salvar{position:sticky;bottom:0;background:var(--bg);padding:.9rem 0;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){
+  .painel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .lado{flex-direction:row;align-items:center;padding:.6rem 4%;flex-wrap:wrap}
+  .lado .logo{margin:0 auto 0 0}.lado .link{margin:0}
+  .corpo{padding:1.2rem 4%}
+}
+</style>
+</head>
+<body>
+<p class="demo" id="demo" hidden>Demonstração: os dados ficam só neste navegador. <a href="../loja/">Ver a loja</a></p>
+<div id="app" style="display:contents"></div>
+<footer class="rodape"><a class="dev-by" style="margin:0" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="../img/infinity360.png" alt="Infinity 360" width="517" height="97" style="height:22px;width:auto"></a></footer>
+<script type="module" src="painel.js"></script>
+</body>
+</html>

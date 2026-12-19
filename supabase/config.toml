@@ -1,0 +1,9 @@
+# frete, pedido e mp-webhook são públicos; envio confere o login no próprio código.
+[functions.frete]
+verify_jwt = false
+[functions.pedido]
+verify_jwt = false
+[functions.mp-webhook]
+verify_jwt = false
+[functions.envio]
+verify_jwt = false
