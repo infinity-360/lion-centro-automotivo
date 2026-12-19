@@ -55,7 +55,7 @@ Traz título, descrição, fotos, preço, estoque e condição (novo ou usado) d
    ```
 
 3. Informe o ID e a chave secreta do aplicativo no terminal, abra o link, autorize e cole o endereço da página que abrir. Nada disso fica salvo.
-4. Os produtos vão para `loja/produtos.csv`, no lugar das 12 peças trazidas da OLX para a demonstração.
+4. Os produtos vão para `loja/produtos.csv`, no lugar das 184 peças copiadas dos anúncios em 19/12/2026.
 5. Com o Supabase ativo, importe esse mesmo arquivo em **Importar planilha**, no painel. Complete peso e medidas do que entrar oculto.
 
 As fotos continuam hospedadas no Mercado Livre: se um anúncio for apagado, as fotos dele podem sumir da loja. Nesse caso, envie de novo pelo painel.

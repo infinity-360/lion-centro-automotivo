@@ -4,7 +4,7 @@ import { lerProdutos } from '../painel/csv.js'
 // Se importar-ml.mjs já gerou a planilha, a demonstração usa os produtos reais.
 const planilha = await fetch(new URL('produtos.csv', import.meta.url)).then((r) => r.ok ? r.text() : null)
 const reais = planilha && lerProdutos(planilha).map((p, i) => ({ ...p, id: i + 1, preco_promocional: null, estoque_minimo: 0, ativo: true }))
-const CHAVE = reais ? 'lion-demo-ml' : 'lion-demo'
+const CHAVE = reais ? 'lion-demo-ml2' : 'lion-demo'
 const ex = (id, nome, categoria, compatibilidade, preco, estoque, peso, preco_promocional = null) => ({
   id, nome: `${nome} (exemplo)`, categoria, compatibilidade, preco, preco_promocional, estoque, peso,
   descricao: 'Produto fictício, só para demonstração.', marca: 'Marca exemplo', sku: `EX-${id}`,
