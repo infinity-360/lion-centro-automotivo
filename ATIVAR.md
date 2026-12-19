@@ -43,10 +43,22 @@ O aviso de pagamento já vai configurado em cada compra.
 
 ## 4. Produtos do Mercado Livre
 
-1. Na conta de vendedor, baixe a planilha de anúncios pelo editor em massa (Excel).
-2. Abra no Excel, vá na aba dos anúncios e salve como **CSV**.
-3. No painel, clique em **Importar planilha**. Nomes, preços e estoque são mantidos.
-4. Complete peso e medidas dos produtos que entrarem ocultos.
+Traz título, descrição, fotos, preço, estoque e condição (novo ou usado) dos anúncios ativos da Lion.
+
+1. Com a conta de vendedor da Lion, entre em https://developers.mercadolivre.com.br e crie um aplicativo:
+   - **URI de redirect:** `https://infinity-360.github.io/lion-centro-automotivo/`
+   - **Permissões:** só leitura.
+2. Na pasta do site, rode:
+
+   ```powershell
+   node importar-ml.mjs
+   ```
+
+3. Informe o ID e a chave secreta do aplicativo no terminal, abra o link, autorize e cole o endereço da página que abrir. Nada disso fica salvo.
+4. Os produtos vão para `loja/produtos.csv`, no lugar das 12 peças trazidas da OLX para a demonstração.
+5. Com o Supabase ativo, importe esse mesmo arquivo em **Importar planilha**, no painel. Complete peso e medidas do que entrar oculto.
+
+As fotos continuam hospedadas no Mercado Livre: se um anúncio for apagado, as fotos dele podem sumir da loja. Nesse caso, envie de novo pelo painel.
 
 ## 5. Antes de vender
 

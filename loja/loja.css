@@ -43,7 +43,7 @@ input[type=checkbox],input[type=radio]{width:auto;margin:0}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem;margin-bottom:3rem}
 .prod{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
 .prod:hover{border-color:var(--red)}
-.prod .img{aspect-ratio:1;background:#fafafa}
+.prod .img{aspect-ratio:1;min-height:0;overflow:hidden;background:#fff}
 .prod img{width:100%;height:100%;object-fit:contain}
 .prod .txt{padding:.9rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
 .prod h3{font:600 1rem Inter,sans-serif;line-height:1.35}

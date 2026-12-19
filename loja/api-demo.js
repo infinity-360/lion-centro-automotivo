@@ -1,12 +1,17 @@
 // Modo demonstração: tudo fica só neste navegador. Pode ser apagado quando o Supabase estiver configurado.
-const CHAVE = 'lion-demo'
+import { lerProdutos } from '../painel/csv.js'
+
+// Se importar-ml.mjs já gerou a planilha, a demonstração usa os produtos reais.
+const planilha = await fetch(new URL('produtos.csv', import.meta.url)).then((r) => r.ok ? r.text() : null)
+const reais = planilha && lerProdutos(planilha).map((p, i) => ({ ...p, id: i + 1, preco_promocional: null, estoque_minimo: 0, ativo: true }))
+const CHAVE = reais ? 'lion-demo-ml' : 'lion-demo'
 const ex = (id, nome, categoria, compatibilidade, preco, estoque, peso, preco_promocional = null) => ({
   id, nome: `${nome} (exemplo)`, categoria, compatibilidade, preco, preco_promocional, estoque, peso,
   descricao: 'Produto fictício, só para demonstração.', marca: 'Marca exemplo', sku: `EX-${id}`,
   estoque_minimo: 2, altura: 15, largura: 25, comprimento: 30, fotos: [], ativo: true,
 })
 const inicial = () => ({
-  produtos: [
+  produtos: reais || [
     ex(1, 'Kit de embreagem', 'Embreagem', 'Peugeot 307, 308, Citroën C4', 890, 4, 8),
     ex(2, 'Jogo de pastilhas dianteiras', 'Freios', 'Peugeot 208, 2008, Citroën C3', 189.9, 12, 2, 159.9),
     ex(3, 'Bomba de alta pressão', 'Motor', 'Peugeot 308 THP, 408 THP, DS4', 1490, 2, 3),

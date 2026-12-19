@@ -3,7 +3,7 @@ import { api, DEMO, esc, foto, precoAtual, reais, semAcento } from './api.js'
 const $ = (s) => document.querySelector(s)
 const tela = $('#tela')
 $('#demo').hidden = !DEMO
-// Produtos fictícios não devem aparecer no Google.
+// A demonstração não deve aparecer no Google.
 if (DEMO) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">')
 
 let produtos = [], categoria = ''
