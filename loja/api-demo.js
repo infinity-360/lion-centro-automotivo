@@ -5,6 +5,7 @@ import { lerProdutos } from '../painel/csv.js'
 const planilha = await fetch(new URL('produtos.csv', import.meta.url)).then((r) => r.ok ? r.text() : null)
 const reais = planilha && lerProdutos(planilha).map((p, i) => ({ ...p, id: i + 1, preco_promocional: null, estoque_minimo: 0, ativo: true }))
 const CHAVE = reais ? 'lion-demo-ml2' : 'lion-demo'
+const CONTA = 'lion-demo-conta'
 const ex = (id, nome, categoria, compatibilidade, preco, estoque, peso, preco_promocional = null) => ({
   id, nome: `${nome} (exemplo)`, categoria, compatibilidade, preco, preco_promocional, estoque, peso,
   descricao: 'Produto fictício, só para demonstração.', marca: 'Marca exemplo', sku: `EX-${id}`,
@@ -49,6 +50,29 @@ export default {
   logado: async () => sessionStorage.getItem(CHAVE) === '1',
   entrar: async () => sessionStorage.setItem(CHAVE, '1'),
   sair: async () => sessionStorage.removeItem(CHAVE),
+  // A senha digitada não é conferida nem guardada.
+  conta: async () => {
+    const email = localStorage.getItem(CONTA), dados = ler().contas?.[email]
+    return dados ? { email, dados } : null
+  },
+  entrarConta: async (email) => {
+    if (!ler().contas?.[email]) throw Error('Conta não encontrada nesta demonstração. Crie uma conta primeiro.')
+    localStorage.setItem(CONTA, email)
+  },
+  criarConta: async (nome, email) => {
+    mudar((d) => {
+      d.contas ??= {}
+      if (d.contas[email]) throw Error('Este e-mail já tem conta. Entre ou recupere a senha.')
+      d.contas[email] = { nome }
+    })
+    localStorage.setItem(CONTA, email)
+  },
+  sairConta: async () => localStorage.removeItem(CONTA),
+  salvarConta: async (dados) => mudar((d) => { d.contas[localStorage.getItem(CONTA)] = dados }),
+  meusPedidos: async () => ler().pedidos.filter((p) => p.conta && p.conta === localStorage.getItem(CONTA)),
+  recuperarSenha: async () => { throw Error('Na demonstração qualquer senha entra.') },
+  trocarSenha: async () => {},
+
   vitrine: async () => ler().produtos.filter((p) => p.ativo),
   produtos: async () => ler().produtos,
   salvarProduto: async (p) => mudar((d) => {
@@ -81,7 +105,7 @@ export default {
     })
     const subtotal = linhas.reduce((s, i) => s + i.preco * i.qtd, 0)
     d.pedidos.unshift({
-      id: proximo(d.pedidos), token, status: 'pago', cliente, itens: linhas, subtotal, frete: f.preco, frete_nome: f.nome,
+      id: proximo(d.pedidos), token, conta: localStorage.getItem(CONTA), status: 'pago', cliente, itens: linhas, subtotal, frete: f.preco, frete_nome: f.nome,
       frete_prazo: f.prazo, total: subtotal + f.preco, me_etiquetas: [], rastreio: '', atencao: '', criado_em: new Date().toISOString(),
     })
     return { url: `?pedido=${token}` }

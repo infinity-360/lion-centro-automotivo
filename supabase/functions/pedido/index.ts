@@ -1,7 +1,7 @@
 import { Aviso, cotar, db, servir, validarItens } from '../_shared/lion.ts'
 import { validarCliente } from '../_shared/cliente.ts'
 
-servir(async (corpo) => {
+servir(async (corpo, req) => {
   const mp = Deno.env.get('MP_TOKEN'), site = Deno.env.get('SITE_URL')
   if (!mp || !site) throw new Aviso('O pagamento ainda não foi configurado nesta loja.')
 
@@ -20,9 +20,16 @@ servir(async (corpo) => {
   })
   if (error) throw error.code === 'P0001' ? new Aviso(error.message) : error
 
+  // Sem login, o cabeçalho traz só a chave pública e o pedido fica sem conta.
+  const { data: { user } } = await db.auth.getUser(req.headers.get('Authorization')?.replace('Bearer ', '') ?? '')
+
   const volta = `${site}/loja/?pedido=${pedido.token}`
   const [first_name, ...resto] = cliente.nome.split(' ')
   try {
+    if (user) {
+      const { error } = await db.from('pedidos').update({ user_id: user.id }).eq('id', pedido.id)
+      if (error) throw error
+    }
     const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST',
       headers: { Authorization: `Bearer ${mp}`, 'Content-Type': 'application/json' },

@@ -8,6 +8,16 @@ const ok = ({ data, error }) => {
   if (error.code === '23514') throw Error('Confira os preços e, para publicar, preencha peso e dimensões.')
   throw Error(error.message)
 }
+// Estes endereços precisam estar em Authentication > URL Configuration.
+const volta = (tela) => `${new URL('./', location.href).href.split('#')[0]}?${tela}`
+const ERROS = {
+  weak_password: 'Senha fraca. Use pelo menos 8 caracteres, com letras e números.',
+  same_password: 'A nova senha precisa ser diferente da atual.',
+  over_email_send_rate_limit: 'Muitos e-mails enviados. Aguarde alguns minutos e tente de novo.',
+  user_already_exists: 'Este e-mail já tem conta. Entre ou recupere a senha.',
+  email_address_invalid: 'E-mail inválido.',
+}
+const erroConta = (e) => { console.error(e); return Error(ERROS[e.code] ?? 'Não foi possível concluir. Tente de novo em instantes.') }
 // O Supabase devolve no máximo 1000 linhas por consulta.
 async function todas(consulta) {
   const linhas = []
@@ -35,6 +45,34 @@ export default {
     if (!ok(await sb.rpc('eh_lojista'))) throw Error('Este usuário não tem acesso ao painel.')
   },
   sair: () => sb.auth.signOut(),
+
+  // Conta do cliente. O mesmo login no painel é recusado se não for lojista.
+  async conta() {
+    const { data: { session } } = await sb.auth.getSession()
+    if (!session) return null
+    const linha = ok(await sb.from('clientes').select('dados').eq('user_id', session.user.id).maybeSingle())
+    return { email: session.user.email, dados: linha?.dados ?? { nome: session.user.user_metadata.nome } }
+  },
+  async entrarConta(email, password) {
+    const { error } = await sb.auth.signInWithPassword({ email, password })
+    if (error?.code === 'email_not_confirmed') throw Error('Confirme seu e-mail pelo link que enviamos e tente de novo.')
+    if (error) throw Error('E-mail ou senha incorretos.')
+  },
+  async criarConta(nome, email, password) {
+    const { error } = await sb.auth.signUp({ email, password, options: { data: { nome }, emailRedirectTo: volta('conta') } })
+    if (error) throw erroConta(error)
+  },
+  sairConta: () => sb.auth.signOut({ scope: 'local' }),
+  salvarConta: async (dados) => ok(await sb.from('clientes').upsert({ dados })),
+  meusPedidos: async () => ok(await sb.rpc('meus_pedidos')),
+  async recuperarSenha(email) {
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: volta('senha') })
+    if (error) throw erroConta(error)
+  },
+  async trocarSenha(password) {
+    const { error } = await sb.auth.updateUser({ password })
+    if (error) throw erroConta(error)
+  },
 
   vitrine: () => todas(() => sb.from('produtos').select('*').eq('ativo', true).order('id', { ascending: false })),
   produtos: () => todas(() => sb.from('produtos').select('*').order('id', { ascending: false })),

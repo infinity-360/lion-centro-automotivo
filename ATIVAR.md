@@ -14,7 +14,11 @@ Enquanto `loja/config.js` estiver vazio, a loja e o painel rodam em modo demonst
    npx supabase functions deploy --use-api
    ```
 
-3. Em **Authentication > Sign In / Providers**, desligue o cadastro aberto ("Allow new users to sign up").
+3. Contas dos clientes, em **Authentication**:
+   - **Sign In / Providers:** deixe ligados o cadastro aberto ("Allow new users to sign up") e "Confirm email". Em **Email**, exija senha de 8 caracteres, com letras e números. Quem se cadastra na loja não entra no painel: isso só vale para quem está na tabela `lojistas`.
+   - **URL Configuration:** em Site URL, o endereço do site. Em Redirect URLs, `https://lioncentroautomotivo.com.br/loja/?conta` e `https://lioncentroautomotivo.com.br/loja/?senha`.
+   - **SMTP:** configure um serviço de e-mail próprio. O padrão do Supabase só envia para a equipe do projeto, então os clientes não receberiam a confirmação nem a troca de senha.
+   - **Email Templates:** traduza "Confirm signup" e "Reset password" para português.
 4. Em **Authentication > Users**, crie o usuário do lojista. Depois rode no **SQL Editor**:
 
    ```sql
@@ -62,6 +66,7 @@ As fotos continuam hospedadas no Mercado Livre: se um anúncio for apagado, as f
 
 ## 5. Antes de vender
 
+- Crie uma conta de cliente com um e-mail de fora da equipe, confirme pelo link e teste "Esqueci a senha".
 - Faça uma compra real de valor baixo, do carrinho até a etiqueta, e estorne.
 - Confirme os dados da empresa no rodapé da loja e em `supabase/functions/_shared/lion.ts` (remetente).
 - O GitHub Pages não permite hospedar loja virtual: publique a versão final no Cloudflare Pages.
