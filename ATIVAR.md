@@ -69,4 +69,5 @@ As fotos continuam hospedadas no Mercado Livre: se um anúncio for apagado, as f
 - Crie uma conta de cliente com um e-mail de fora da equipe, confirme pelo link e teste "Esqueci a senha".
 - Faça uma compra real de valor baixo, do carrinho até a etiqueta, e estorne.
 - Confirme os dados da empresa no rodapé da loja e em `supabase/functions/_shared/lion.ts` (remetente).
-- O GitHub Pages não permite hospedar loja virtual: publique a versão final no Cloudflare Pages.
+- O site oficial fica no VPS da Hostinger, na pasta `/srv/sites/lion`. Enviar para o GitHub não atualiza o domínio: copie também `index.html`, `img`, `loja` e `painel` para lá.
+- No site oficial, o servidor pede usuário e senha para abrir o painel. Para cadastrar um acesso ou trocar uma senha, rode `lion-painel-acesso` no VPS. Com o Supabase ativo, o painel já tem login próprio: retire o bloco `basicauth` de `/etc/caddy/lojas/lion.caddy` se não quiser duas senhas.

@@ -14,7 +14,7 @@ async function fazer(botao, acao) {
 
 function telaEntrar() {
   $('#app').innerHTML = `<main class="entrar caixa"><h1 style="margin-bottom:1rem">Painel da Lion</h1>
-    <form id="login">${DEMO ? '<p>Na demonstração não é preciso senha.</p>' : `
+    <form id="login">${DEMO ? '' : `
       <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
       <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>`}
       <button class="btn">Entrar</button></form></main>`
