@@ -1,4 +1,36 @@
 ﻿sku;nome;preco;estoque;marca;categoria;compatibilidade;descricao;fotos
+A334;Suporte Parachoque Traseiro L/e Peugeot 206/207 Hatch7243g8;119;1;Peugeot;Para-choques e grades;Peugeot 206/207;"Item NOVO, ORIGINAL, compatível com veículos Peugeot 206/207.
+
+Código do Item: 7243G8
+
+Garantia do vendedor: 30 dias";../img/produtos/a334-1.webp ../img/produtos/a334-2.webp ../img/produtos/a334-3.webp ../img/produtos/a334-4.webp ../img/produtos/a334-5.webp ../img/produtos/a334-6.webp
+A335;Suporte Parachoque Traseiro L/d Peugeot 206/207 Hatch7243g9;119;1;Peugeot;Para-choques e grades;Peugeot 206/207;"Item NOVO, ORIGINAL, compatível com veículos Peugeot 206/207.
+
+Código do Item: 7243G9
+
+Garantia do vendedor: 30 dias";../img/produtos/a335-1.webp ../img/produtos/a335-2.webp ../img/produtos/a335-3.webp ../img/produtos/a335-4.webp
+A336;Suporte Paralama Farol Superior L/e Peugeot 307 711376;120;1;Peugeot;Faróis e lanternas;Peugeot 307;"Item NOVO, ORIGINAL, compatível com veículos Peugeot 307.
+
+Código do Item: 711376
+
+Garantia do vendedor: 30 dias";../img/produtos/a336-1.webp ../img/produtos/a336-2.webp
+MLBU6571691164;Suporte Paralama Farol Superior L/d Peugeot 307 711377;120;1;Peugeot;Faróis e lanternas;;"Condição: novo
+Código Original: 711377";../img/produtos/mlbu6571691164-1.webp ../img/produtos/mlbu6571691164-2.webp
+A324;Coifa Guarda-pó Alavanca Câmbio Peugeot 208/2008 - 98003195z;79;1;Peugeot;Interior;Peugeot 208/2008;"Item NOVO, ORIGINAL, compatível com veículos Peugeot 208/2008.
+
+Código Original: 98003195ZD
+
+Garantia do vendedor: 30 dias";../img/produtos/a324-1.webp ../img/produtos/a324-2.webp ../img/produtos/a324-3.webp ../img/produtos/a324-4.webp ../img/produtos/a324-5.webp
+A326;Defletor Lat. Radiador L/d Peugeot 807 / Citroen C8 7104cz;320;1;Peugeot;Arrefecimento e ar;Peugeot 807 / Citroen C8;"Item NOVO, ORIGINAL, compatível com veículos Peugeot 807 / Citroen C8.
+
+Código Original: 7104CZ
+
+Garantia do vendedor: 30 dias";../img/produtos/a326-1.webp ../img/produtos/a326-2.webp ../img/produtos/a326-3.webp
+A319;Kit Capa Correia Dentada Fiat Fire 1.0 8v 2010-2015 Flex;59.9;1;VBL;Motor e injeção;Fiat Pálio 1.0 8v de 2010 a 2015 / Siena 1.0 8v Fire Flex 2010 a 2012;"Item Novo Paralelo, compatível com veículos Fiat Pálio 1.0 8v de 2010 a 2015 / Siena 1.0 8v Fire Flex 2010 a 2012.
+
+Código VBL: 0363
+
+Garantia do vendedor: 30 dias";../img/produtos/a319-1.webp ../img/produtos/a319-2.webp ../img/produtos/a319-3.webp
 MLB39073473;Suporte Da Placa Dianteira Peugeot 207 Últimas Unidades;90;1;Peugeot;Carroceria e acabamento;;"Suporte Placa Choque Dianteiro 207 Peugeot 755147
 
 Características:
@@ -44,7 +76,7 @@ Medidas: 700mm / 28”
 Código Original: 1613319580
 
 Garantia do vendedor: 30 dias";../img/produtos/a304-1.webp ../img/produtos/a304-2.webp ../img/produtos/a304-3.webp ../img/produtos/a304-4.webp ../img/produtos/a304-5.webp
-A280;Par Moldura Farol Neblina Citroen C4 Pallas 7414jv;140;1;Citroën;Faróis e lanternas;Citroen C3;"Item NOVO, ORIGINAL, compatível com veículos Citroen C3.
+A280;Par Moldura Farol Neblina Citroen C4 Pallas 7414jv;140;0;Citroën;Faróis e lanternas;Citroen C3;"Item NOVO, ORIGINAL, compatível com veículos Citroen C3.
 
 Código Original: 7414JV
 
@@ -235,7 +267,7 @@ A274;Defletor Lateral Radiador L/d Peugeot 207/hoggar 7104jc;89;1;Peugeot;Para-c
 Código Original: 7104JC
 
 Garantia do vendedor: 30 dias";../img/produtos/a274-1.webp ../img/produtos/a274-2.webp
-A272;Suporte Central Parachoque Traseiro C4 Cactus - 9824288680;89;1;Citroën;Para-choques e grades;Citroen C4 Cactus;"Item NOVO, ORIGINAL, compatível com veículos Citroen C4 Cactus
+A272;Suporte Central Parachoque Traseiro C4 Cactus - 9824288680;89;0;Citroën;Para-choques e grades;Citroen C4 Cactus;"Item NOVO, ORIGINAL, compatível com veículos Citroen C4 Cactus
 
 Código Original: 9824288680
 
@@ -621,7 +653,7 @@ A245;Engrenagem Da Bomba Alta Original Expert /jumpy/scudo 1.5;190;1;Peugeot / C
 Código Original PSA: 9808722280
 
 Garantia do vendedor: 3 meses";../img/produtos/a245-1.webp ../img/produtos/a245-2.webp ../img/produtos/a245-3.webp
-A307;Tampa Protetora Módulo Peugeot 208 - 9801464880;99;1;Peugeot;Elétrica e sensores;Peugeot 208;"Item USADO, ORIGINAL, compatível com veículos Peugeot 208.
+A307;Tampa Protetora Módulo Peugeot 208 - 9801464880;99;0;Peugeot;Elétrica e sensores;Peugeot 208;"Item USADO, ORIGINAL, compatível com veículos Peugeot 208.
 
 Código Original: 9801464880
 
@@ -766,7 +798,7 @@ A226;Parafuso Tubo Lubrificação Turbina Peugeot/citroen Thp;79;1;Peugeot / Cit
 
 Código Original: 9803983080
 Garantia do vendedor: 30 dias";../img/produtos/a226-1.webp ../img/produtos/a226-2.webp
-A183;Motor Novo Peugeot/citroen 1.6 16v Thp Flex;21900;1;Peugeot;Motor e injeção;Peugeot 308, 408 (Gas./Flex) – 3008, 5008 de 2018 em diante e Citroen C4 Lounge (Gas./Flex);"Item novo, compatível com os veículos Peugeot 308, 408 (Gas./Flex) – 3008, 5008 de 2018 em diante e Citroen C4 Lounge (Gas./Flex).
+A183;Motor Novo Peugeot/citroen 1.6 16v Thp Flex;21900;0;Peugeot;Motor e injeção;Peugeot 308, 408 (Gas./Flex) – 3008, 5008 de 2018 em diante e Citroen C4 Lounge (Gas./Flex);"Item novo, compatível com os veículos Peugeot 308, 408 (Gas./Flex) – 3008, 5008 de 2018 em diante e Citroen C4 Lounge (Gas./Flex).
 
 Código Original: 1612421580
 
@@ -786,7 +818,7 @@ A275;Moldura Acabamento Lateral Vidro Traseiro L/e Peugeot 208;120;1;Peugeot;Car
 Código Original: 9676009880
 
 Garantia do vendedor: 30 dias";../img/produtos/a275-1.webp ../img/produtos/a275-2.webp ../img/produtos/a275-3.webp
-A215;Moldura Acabamento L/e Parabrisa Citroën Aircross/c3 Picasso;89;1;Citroën;Carroceria e acabamento;Citroen C3 Picasso de 2011 a 2015 e Aircross de 2011 a 2020;"Item usado, ORIGINAL compatível com os veículos Citroen C3 Picasso de 2011 a 2015 e Aircross de 2011 a 2020.
+A215;Moldura Acabamento L/e Parabrisa Citroën Aircross/c3 Picasso;89;0;Citroën;Carroceria e acabamento;Citroen C3 Picasso de 2011 a 2015 e Aircross de 2011 a 2020;"Item usado, ORIGINAL compatível com os veículos Citroen C3 Picasso de 2011 a 2015 e Aircross de 2011 a 2020.
 
 Código Original: 8120AT
 
@@ -950,7 +982,7 @@ MLBU5690685941;Grade Churrasqueira Parabrisa Citroen C4 Longe 2013-2019 (Usado);
 
 Código Original: 8108FN-9687954680
 Garantia do vendedor: 30 dias";../img/produtos/mlbu5690685941-1.webp ../img/produtos/mlbu5690685941-2.webp
-MLBU5707025218;Farol De Milha Auxiliar Peugeot 308 L/e (Usado);850;1;Peugeot;Faróis e lanternas;;"Farol de milha auxiliar para Peugeot 308, lado esquerdo, com código de referência 9674041080. Indicado para carro e caminhonete, é uma solução prática para manter a iluminação frontal auxiliar do veículo em bom estado e com visual alinhado ao conjunto dianteiro.
+MLBU5707025218;Farol De Milha Auxiliar Peugeot 308 L/e (Usado);850;0;Peugeot;Faróis e lanternas;;"Farol de milha auxiliar para Peugeot 308, lado esquerdo, com código de referência 9674041080. Indicado para carro e caminhonete, é uma solução prática para manter a iluminação frontal auxiliar do veículo em bom estado e com visual alinhado ao conjunto dianteiro.
 
 Projetado para a linha Peugeot, este item contribui para melhorar a visibilidade em trajetos com baixa luminosidade, neblina ou chuva intensa. Sua aplicação no lado esquerdo ajuda na substituição da peça correspondente, preservando o padrão do veículo e oferecendo mais segurança no uso diário.
 

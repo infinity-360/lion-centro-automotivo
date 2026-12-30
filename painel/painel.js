@@ -12,16 +12,13 @@ async function fazer(botao, acao) {
   try { await acao() } catch (e) { alert(e.message) } finally { botao.disabled = false }
 }
 
+// Só na demonstração: no site oficial, quem pede a senha é o servidor.
 function telaEntrar() {
   $('#app').innerHTML = `<main class="entrar caixa"><h1 style="margin-bottom:1rem">Painel da Lion</h1>
-    <form id="login">${DEMO ? '' : `
-      <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
-      <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>`}
-      <button class="btn">Entrar</button></form></main>`
+    <form id="login"><button class="btn">Entrar</button></form></main>`
   $('#login').onsubmit = (e) => {
     e.preventDefault()
-    const f = e.target
-    fazer(f.querySelector('button'), async () => { await api.entrar(f.email?.value, f.senha?.value); abrir() })
+    fazer(e.target.querySelector('button'), async () => { await api.entrar(); abrir() })
   }
 }
 
@@ -29,9 +26,9 @@ function abrir() {
   $('#app').innerHTML = `<div class="painel"><nav class="lado">
     <a class="logo" href="../loja/"><img src="../img/logo.jpg" alt="">LION</a>
     <a href="#produtos">Produtos</a><a href="#pedidos">Pedidos</a>
-    <button class="link" id="sair">Sair</button></nav><main class="corpo"></main></div>`
+    ${DEMO ? '<button class="link" id="sair">Sair</button>' : ''}</nav><main class="corpo"></main></div>`
   corpo = $('.corpo')
-  $('#sair').onclick = async () => { await api.sair(); telaEntrar() }
+  if (DEMO) $('#sair').onclick = async () => { await api.sair(); telaEntrar() }
   onhashchange = rota
   rota()
 }
@@ -67,7 +64,7 @@ async function telaProdutos() {
     corpo.querySelector('tbody').innerHTML = achados.map((p) => `<tr><td><div class="mini">${foto(p.fotos[0])}</div></td>
       <td><a href="#produto/${p.id}"><b>${esc(p.nome)}</b></a><br><span class="mut">${esc(p.sku)}</span></td>
       <td>${p.estoque} ${baixo(p) ? '<span class="sel al">baixo</span>' : ''}</td><td>${reais(precoAtual(p))}</td>
-      <td>${p.ativo ? '<span class="sel ok">Publicado</span>' : `<span class="sel">${semFrete(p) ? 'Falta peso e medidas' : 'Oculto'}</span>`}</td></tr>`).join('')
+      <td>${p.ativo ? '<span class="sel ok">Publicado</span>' : '<span class="sel">Oculto</span>'}${semFrete(p) ? ' <span class="sel al">sem peso e medidas</span>' : ''}</td></tr>`).join('')
       || '<tr><td colspan="5">Nenhum produto encontrado.</td></tr>'
   }
   $('#busca').oninput = $('#baixo').onchange = listar
@@ -83,12 +80,12 @@ async function importar(campo, existentes) {
     const todos = lerProdutos(texto)
     const skus = new Set(existentes.map((p) => p.sku).filter(Boolean))
     const novos = todos.filter((p) => !p.sku || (!skus.has(p.sku) && skus.add(p.sku)))
-    if (!confirm(`${novos.length} produtos novos (${todos.length - novos.length} já cadastrados serão pulados). Importar?\n\nOs que não têm peso e medidas entram ocultos, porque sem isso não há como calcular o frete.`)) return
+    if (!confirm(`${novos.length} produtos novos (${todos.length - novos.length} já cadastrados serão pulados). Importar?\n\nOs que não têm peso e medidas ficam sem cálculo de frete até você completar.`)) return
     const erros = []
     for (const [i, { estoque, ...p }] of novos.entries()) {
       corpo.innerHTML = `<p>Importando ${i + 1} de ${novos.length}. Não feche esta página.</p>`
       try {
-        const id = await api.salvarProduto({ ...p, preco_promocional: null, estoque_minimo: 0, ativo: !semFrete(p) })
+        const id = await api.salvarProduto({ ...p, preco_promocional: null, estoque_minimo: 0, ativo: true })
         if (estoque) await api.moverEstoque(id, estoque, 'entrada', 'Importação')
       } catch (e) { erros.push(`${p.nome}: ${e.message}`) }
     }
@@ -133,7 +130,7 @@ async function telaProduto(id) {
     <section class="caixa"><h2>Estoque</h2><div class="campos">
       ${id ? `<p class="c3">Em estoque<br><b style="font-size:1.4rem">${p.estoque}</b></p>` : '<label class="c3">Quantidade inicial<input name="inicial" type="number" min="0" step="1" value="0" required></label>'}
       <label class="c3">Avisar quando chegar a<input name="estoque_minimo" type="number" min="0" step="1" value="${v('estoque_minimo')}" required></label></div></section>
-    <section class="caixa"><h2>Peso e medidas da embalagem</h2><p class="mut" style="margin-bottom:.7rem">Usados para calcular o frete. São obrigatórios para publicar.</p><div class="campos">
+    <section class="caixa"><h2>Peso e medidas da embalagem</h2><p class="mut" style="margin-bottom:.7rem">Usados para calcular o frete. Sem eles, a peça aparece na loja, mas o frete é combinado pelo WhatsApp.</p><div class="campos">
       <label class="c3">Peso (kg)<input name="peso" type="number" step="0.001" min="0.001" value="${v('peso')}"></label>
       <label class="c3">Altura (cm)<input name="altura" type="number" step="1" min="1" value="${v('altura')}"></label>
       <label class="c3">Largura (cm)<input name="largura" type="number" step="1" min="1" value="${v('largura')}"></label>
@@ -170,7 +167,6 @@ async function telaProduto(id) {
     }
     fazer(salvar, async () => {
       if (novo.preco_promocional && novo.preco_promocional >= novo.preco) throw Error('O preço promocional precisa ser menor que o preço de venda.')
-      if (novo.ativo && semFrete(novo)) throw Error('Para mostrar na loja, preencha peso e medidas. Ou desmarque "Mostrar na loja".')
       const salvo = await api.salvarProduto(id ? { ...novo, id } : novo)
       if (Number(d.inicial)) await api.moverEstoque(salvo, Number(d.inicial), 'entrada', 'Estoque inicial')
       location.hash = 'produtos'

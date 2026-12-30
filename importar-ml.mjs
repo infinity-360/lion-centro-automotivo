@@ -5,7 +5,7 @@ import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const API = 'https://api.mercadolibre.com'
-const VOLTA = 'https://infinity-360.github.io/lion-centro-automotivo/'
+const VOLTA = 'https://lioncentroautomotivo.com.br/'
 const CONDICAO = { new: 'novo', used: 'usado', not_specified: 'não informada' }
 
 async function pedir(caminho, opcoes) {

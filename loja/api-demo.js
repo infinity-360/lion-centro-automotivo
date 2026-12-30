@@ -1,4 +1,4 @@
-// Modo demonstração: tudo fica só neste navegador. Pode ser apagado quando o Supabase estiver configurado.
+// Modo demonstração: tudo fica só neste navegador. Usado apenas na cópia do GitHub Pages.
 import { lerProdutos } from '../painel/csv.js'
 
 // Se importar-ml.mjs já gerou a planilha, a demonstração usa os produtos reais.
@@ -62,7 +62,7 @@ export default {
   criarConta: async (nome, email) => {
     mudar((d) => {
       d.contas ??= {}
-      if (d.contas[email]) throw Error('Este e-mail já tem conta. Entre ou recupere a senha.')
+      if (d.contas[email]) throw Error('Este e-mail já tem conta. Entre com a sua senha.')
       d.contas[email] = { nome }
     })
     localStorage.setItem(CONTA, email)
@@ -70,9 +70,8 @@ export default {
   sairConta: async () => localStorage.removeItem(CONTA),
   salvarConta: async (dados) => mudar((d) => { d.contas[localStorage.getItem(CONTA)] = dados }),
   meusPedidos: async () => ler().pedidos.filter((p) => p.conta && p.conta === localStorage.getItem(CONTA)),
-  recuperarSenha: async () => { throw Error('Na demonstração qualquer senha entra.') },
-  trocarSenha: async () => {},
 
+  vendas: async () => true,
   vitrine: async () => ler().produtos.filter((p) => p.ativo),
   produtos: async () => ler().produtos,
   salvarProduto: async (p) => mudar((d) => {

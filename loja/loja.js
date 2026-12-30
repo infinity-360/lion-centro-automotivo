@@ -6,7 +6,7 @@ $('#demo').hidden = !DEMO
 // A demonstração não deve aparecer no Google.
 if (DEMO) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">')
 
-let produtos = [], categoria = '', conta = null
+let produtos = [], categoria = '', conta = null, vendas = false
 let carrinho = JSON.parse(localStorage.getItem('lion-carrinho')) ?? []
 let cep = localStorage.getItem('lion-cep') ?? ''
 
@@ -56,7 +56,7 @@ function detalhe(id) {
       ${p.estoque ? `
       <form id="add" class="linha" style="margin:1.2rem 0 .4rem"><label>Quantidade<input name="qtd" type="number" min="1" max="${p.estoque}" value="1" required></label>
         <button class="btn">Adicionar ao carrinho</button></form><p class="mut">${p.estoque} em estoque</p>
-      <form id="calc" class="linha" style="margin-top:1.2rem"><label>Calcular frete<input name="cep" inputmode="numeric" placeholder="CEP" value="${esc(cep)}" pattern="\\d{5}-?\\d{3}" required></label>
+      <form id="calc" class="linha" style="margin-top:1.2rem" ${vendas ? '' : 'hidden'}><label>Calcular frete<input name="cep" inputmode="numeric" placeholder="CEP" value="${esc(cep)}" pattern="\\d{5}-?\\d{3}" required></label>
         <button class="btn sec">Calcular</button></form><div id="fretes" aria-live="polite"></div>` : '<p class="erro">Esgotado no momento.</p>'}
       <div class="desc">${esc(p.descricao)}</div></div></div>`
   tela.querySelectorAll('.minis button').forEach((b) => {
@@ -131,6 +131,7 @@ function telaCarrinho(dados = meusDados()) {
     return
   }
   const subtotal = carrinho.reduce((s, i) => s + precoAtual(achar(i.id)) * i.qtd, 0)
+  const recado = `Olá! Quero comprar pelo site:\n${carrinho.map((i) => `${i.qtd} x ${achar(i.id).nome} (${achar(i.id).sku ?? i.id})`).join('\n')}\nTotal sem o frete: ${reais(subtotal)}`
   let servico = null
   tela.innerHTML = `
     <form class="compra" id="compra"><div>
@@ -140,17 +141,19 @@ function telaCarrinho(dados = meusDados()) {
           <input type="number" min="1" max="${p.estoque}" value="${i.qtd}" data-id="${p.id}" aria-label="Quantidade de ${esc(p.nome)}">
           <button type="button" class="link" data-tirar="${p.id}">Remover</button></div>`
       }).join('')}</div>
-      <div class="caixa"><h2>Entrega</h2><div class="campos">
+      ${vendas ? `<div class="caixa"><h2>Entrega</h2><div class="campos">
 ${CAMPOS_ENTREGA}</div>
         <div id="fretes" aria-live="polite"><p class="mut" style="margin-top:.8rem">Informe o CEP para ver as formas de envio.</p></div></div>
       <div class="caixa"><h2>Seus dados</h2>${conta ? '' : '<p class="mut" style="margin-bottom:.8rem">Já é cliente? <a href="#conta/carrinho">Entre na sua conta</a> ou siga sem cadastro.</p>'}<div class="campos">
-${CAMPOS_PESSOAIS}</div></div>
+${CAMPOS_PESSOAIS}</div></div>` : ''}
     </div><div class="caixa"><h2>Resumo</h2>
       <div class="totais"><span>Produtos</span><span>${reais(subtotal)}</span></div>
       <div class="totais"><span>Frete</span><span id="vfrete">a calcular</span></div>
       <div class="totais f"><span>Total</span><span id="vtotal">${reais(subtotal)}</span></div>
-      <button class="btn" id="pagar" style="width:100%" disabled>${DEMO ? 'Simular pagamento' : 'Pagar com Mercado Pago'}</button>
-      <p class="mut" style="margin-top:.7rem">Pix ou cartão, no ambiente seguro do Mercado Pago.</p><p class="erro" id="erro" role="alert"></p></div></form>`
+      ${vendas ? `<button class="btn" id="pagar" style="width:100%" disabled>${DEMO ? 'Simular pagamento' : 'Pagar com Mercado Pago'}</button>
+      <p class="mut" style="margin-top:.7rem">Pix ou cartão, no ambiente seguro do Mercado Pago.</p><p class="erro" id="erro" role="alert"></p>`
+        : `<a class="btn" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/5544997203355?text=${encodeURIComponent(recado)}">Finalizar pelo WhatsApp</a>
+      <p class="mut" style="margin-top:.7rem">O pagamento pelo site ainda não está ativo. Combinamos a entrega e o pagamento por lá.</p>`}</div></form>`
   const form = $('#compra')
   preencher(form, dados)
   const refazer = () => telaCarrinho(Object.fromEntries(new FormData(form)))
@@ -185,6 +188,7 @@ ${CAMPOS_PESSOAIS}</div></div>
       $('#pagar').disabled = false
     }
   }
+  if (!vendas) return
   form.cep.onchange = () => { verFretes(); preencherEndereco(form) }
   verFretes()
   if (!form.endereco.value) preencherEndereco(form)
@@ -243,7 +247,6 @@ function aoEnviar(form, acao) {
 function telaEntrar(voltar) {
   const abrir = async () => {
     conta = await api.conta()
-    if (!conta) return 'Quase lá! Abra o link que enviamos ao seu e-mail para confirmar a conta. Se já tinha conta, entre ou recupere a senha.'
     history.replaceState(null, '', `#${voltar === 'carrinho' ? 'carrinho' : 'conta'}`)
     rota()
   }
@@ -251,38 +254,17 @@ function telaEntrar(voltar) {
     <form class="caixa" id="entrar"><h2>Entrar</h2>
       <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
       <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
-      <button class="btn">Entrar</button> <button type="button" class="link" id="esqueci">Esqueci a senha</button><p role="status"></p></form>
+      <button class="btn">Entrar</button><p role="status"></p>
+      <p class="mut">Esqueceu a senha? Compre sem cadastro ou <a href="https://wa.me/5544997203355" target="_blank" rel="noopener">fale com a gente</a>.</p></form>
     <form class="caixa" id="criar"><h2>Criar conta</h2>
       <label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label>
       <label>E-mail<input name="email" type="email" autocomplete="username" required maxlength="120"></label>
       <label>Senha<input name="senha" type="password" autocomplete="new-password" minlength="8" required></label>
-      <p class="mut">${DEMO ? 'Demonstração: a senha não é conferida nem guardada.' : 'Pelo menos 8 caracteres, com letras e números.'}</p>
+      <p class="mut">${DEMO ? 'Demonstração: a senha não é conferida nem guardada.' : 'Pelo menos 8 caracteres.'}</p>
       <button class="btn">Criar conta</button><p role="status"></p></form></div>`
-  const entrar = $('#entrar'), email = (f) => f.email.value.trim().toLowerCase()
-  aoEnviar(entrar, async (f) => { await api.entrarConta(email(f), f.senha.value); return abrir() })
+  const email = (f) => f.email.value.trim().toLowerCase()
+  aoEnviar($('#entrar'), async (f) => { await api.entrarConta(email(f), f.senha.value); return abrir() })
   aoEnviar($('#criar'), async (f) => { await api.criarConta(f.nome.value.trim(), email(f), f.senha.value); return abrir() })
-  $('#esqueci').onclick = async (e) => {
-    if (!entrar.email.reportValidity()) return
-    const aviso = entrar.querySelector('[role=status]')
-    e.target.disabled = true
-    try {
-      await api.recuperarSenha(email(entrar))
-      aviso.className = ''
-      aviso.textContent = 'Se este e-mail tiver conta, você vai receber um link para criar uma nova senha.'
-    } catch (erro) {
-      aviso.className = 'erro'
-      aviso.textContent = erro.message
-    }
-    e.target.disabled = false
-  }
-}
-
-function telaSenha() {
-  tela.innerHTML = conta ? `<div class="contas"><form class="caixa" id="nova"><h2>Criar nova senha</h2>
-      <label>Nova senha<input name="senha" type="password" autocomplete="new-password" minlength="8" required></label>
-      <button class="btn">Salvar senha</button><p role="status"></p></form></div>`
-    : '<p style="padding:3rem 0">Este link expirou ou já foi usado. <a href="#conta">Pedir outro</a></p>'
-  if (conta) aoEnviar($('#nova'), async (f) => { await api.trocarSenha(f.senha.value); location.hash = 'conta' })
 }
 
 async function telaConta(voltar) {
@@ -318,7 +300,6 @@ function rota() {
   if (tipo === 'p') detalhe(id)
   else if (tipo === 'carrinho') telaCarrinho()
   else if (tipo === 'conta') telaConta(id)
-  else if (tipo === 'senha') telaSenha()
   else lista()
   scrollTo(0, 0)
 }
@@ -332,10 +313,7 @@ if (token) {
   $('#busca').hidden = true
 } else {
   try {
-    [produtos, conta] = await Promise.all([api.vitrine(), api.conta().catch(() => null)])
-    // Volta dos links de e-mail: ?conta (confirmação) e ?senha (recuperação).
-    const volta = ['conta', 'senha'].find((t) => params.has(t))
-    if (volta) history.replaceState(null, '', `${location.pathname}#${volta}`)
+    [produtos, conta, vendas] = await Promise.all([api.vitrine(), api.conta().catch(() => null), api.vendas()])
     rota()
     addEventListener('hashchange', rota)
     $('#busca').oninput = () => {

@@ -1,7 +1,6 @@
-import { SUPABASE_URL } from './config.js'
-
-export const DEMO = !SUPABASE_URL
-export const api = (await import(DEMO ? './api-demo.js' : './api-supabase.js')).default
+// A cópia no GitHub Pages não tem servidor: lá a loja roda como demonstração, só no navegador.
+export const DEMO = location.hostname.endsWith('.github.io')
+export const api = (await import(DEMO ? './api-demo.js' : './api-loja.js')).default
 
 export const reais = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 export const precoAtual = (p) => Number(p.preco_promocional ?? p.preco)
